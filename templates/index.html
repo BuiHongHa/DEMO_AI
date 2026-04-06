@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mô phỏng Thuật toán Đom đóm (DFA)</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Mô phỏng Tìm đường bằng Thuật toán Đom đóm</h1>
+        
+        <div class="main-content">
+            <div class="canvas-container">
+                <canvas id="simulationCanvas" width="800" height="500"></canvas>
+            </div>
+
+            <div class="control-panel">
+                <h3>Bảng điều khiển</h3>
+                
+                <div class="drawing-tools" style="background: #e8f4f8; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
+                    <h4 style="margin-top: 0;">Công cụ vẽ bản đồ</h4>
+                    <label><input type="radio" name="mode" value="view" checked> Chỉ xem</label><br>
+                    <label><input type="radio" name="mode" value="add_node"> Thêm điểm (Click lên bảng)</label><br>
+                    <label><input type="radio" name="mode" value="add_edge"> Thêm đường (Click 2 điểm)</label><br>
+                    <button id="btnClearMap" style="background-color: #e74c3c; margin-top: 10px; font-size: 14px;">Xóa sạch bản đồ</button>
+                </div>
+
+                <button id="btnStart">Bắt đầu mô phỏng</button>
+                <button id="btnReset">Khôi phục ánh sáng</button>
+                
+                <div class="settings">
+                    <label>Điểm xuất phát:</label>
+                    <select id="startNode" style="width: 100%; padding: 5px; margin-bottom: 10px; border-radius: 4px;">
+                        </select>
+
+                    <label>Điểm đích:</label>
+                    <select id="endNode" style="width: 100%; padding: 5px; margin-bottom: 10px; border-radius: 4px;">
+                        </select>
+
+                    <label>Số lượng đom đóm: <span id="valPop">20</span></label>
+                    <input type="range" id="popSize" min="5" max="50" value="20" style="width: 100%;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/api_service.js' %}"></script>
+    <script src="{% static 'js/canvas_engine.js' %}"></script>
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
